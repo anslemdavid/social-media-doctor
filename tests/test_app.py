@@ -3,6 +3,7 @@ import sys
 import threading
 import unittest
 from pathlib import Path
+from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -18,6 +19,15 @@ VALID_CSV = (
 
 
 class SocialPulseTests(unittest.TestCase):
+    def test_main_uses_host_and_port_environment_variables(self):
+        server = Mock()
+        with patch.dict("os.environ", {"HOST": "0.0.0.0", "PORT": "9123"}), \
+             patch("app.create_server", return_value=server) as create_server:
+            app.main()
+        create_server.assert_called_once_with(host="0.0.0.0", port=9123)
+        server.serve_forever.assert_called_once_with()
+        server.server_close.assert_called_once_with()
+
     def test_parse_and_analyze_sample_data(self):
         posts = app.parse_posts(app.DEMO_CSV.read_text(encoding="utf-8"))
         report = app.analyze(posts)

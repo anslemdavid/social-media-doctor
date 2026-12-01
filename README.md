@@ -90,7 +90,13 @@ web/                    Dashboard HTML, CSS, and JavaScript
 
 The server binds to `127.0.0.1` by default. Uploaded CSV data is analyzed in memory and is not written to disk or sent to a third-party service. The included sample data is fictional.
 
-This is a portfolio/demo application, not a production social network integration. It has no authentication, database, or platform API connections; do not expose it to a public network or upload confidential data to a shared machine. Real account-link analytics would require authorized platform APIs and account-owner consent.
+This is a portfolio/demo application, not a production social network integration. It has no authentication, database, or platform API connections. The public demo endpoint accepts CSV uploads, so only upload non-confidential data. Real account-link analytics would require authorized platform APIs and account-owner consent.
+
+### Deploy a public demo on Render
+
+The included `render.yaml` configures a free Render web service. Push this repository to GitHub, then in Render choose **New → Blueprint**, connect `anslemdavid/social-media-doctor`, and deploy the blueprint. Render assigns a public `onrender.com` address after deployment; use that URL as the app's domain. A custom domain requires owning a registered domain and configuring its DNS in Render.
+
+Render provides the `PORT` environment variable. The app binds to `0.0.0.0` on Render while retaining `127.0.0.1:8080` for local runs. Free services may sleep when idle and take a little time to wake up.
 
 ## License
 

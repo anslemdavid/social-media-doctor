@@ -6,6 +6,7 @@ import csv
 import io
 import json
 import mimetypes
+import os
 from datetime import date, datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -290,8 +291,10 @@ def create_server(host: str = "127.0.0.1", port: int = 8080) -> ThreadingHTTPSer
 
 
 def main() -> None:
-    server = create_server()
-    print("Social Pulse is running at http://127.0.0.1:8080/")
+    host = os.environ.get("HOST", "127.0.0.1")
+    port = int(os.environ.get("PORT", "8080"))
+    server = create_server(host=host, port=port)
+    print(f"Social Pulse is running at http://{host}:{port}/")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
